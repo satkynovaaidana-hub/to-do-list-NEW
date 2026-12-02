@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Список задач — Ivy</title>
+  <link rel="icon" type="image/png" href="фотка.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone-frame" id="appFrame">
+    <div class="screen-content">
+      <!-- Шапка -->
+      <header class="header">
+        <button class="avatar-btn" id="themeToggle" title="Сменить тему" aria-label="Сменить тему">
+          <img src="фотка.jpg" alt="Аватар со звёздочками" class="avatar" />
+        </button>
+        <div class="greeting-wrap">
+          <span class="greeting">Good evening, Ivy</span>
+        </div>
+      </header>
+
+      <!-- Полоса дней недели -->
+      <section class="week-strip" id="weekStrip" aria-label="Календарь недели"></section>
+
+      <!-- Поиск -->
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Поиск" autocomplete="off" />
+      </div>
+
+      <!-- Список задач -->
+      <main class="tasks-section">
+        <h2 class="section-title" id="tasksHeading">Задачи на сегодня</h2>
+        <div class="task-list" id="taskList"></div>
+      </main>
+    </div>
+
+    <!-- Выезжающий календарь внизу -->
+    <div class="calendar-sheet" id="calendarSheet" aria-label="Полный календарь">
+      <div class="calendar-header">
+        <button type="button" class="cal-nav-btn" id="prevMonthBtn" aria-label="Предыдущий месяц">‹</button>
+        <span class="cal-month-title" id="calMonthTitle">Декабрь 2026</span>
+        <button type="button" class="cal-nav-btn" id="nextMonthBtn" aria-label="Следующий месяц">›</button>
+      </div>
+      <div class="calendar-weekdays">
+        <span>Пн</span>
+        <span>Вт</span>
+        <span>Ср</span>
+        <span>Чт</span>
+        <span>Пт</span>
+        <span>Сб</span>
+        <span>Вс</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <!-- Кнопка добавления -->
+    <button class="fab-add" id="openModalBtn" aria-label="Добавить задачу">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <!-- Нижняя навигация -->
+    <nav class="bottom-nav" aria-label="Нижняя навигация">
+      <button class="nav-item active" data-nav="home" aria-label="Главная">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3.2L3 10.5V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.5L12 3.2z"/>
+        </svg>
+      </button>
+      <button class="nav-item" data-nav="calendar" id="openCalendarBtn" aria-label="Календарь">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke-width="2"></path>
+        </svg>
+      </button>
+      <div class="nav-spacer"></div>
+      <button class="nav-item" data-nav="notifications" aria-label="Уведомления">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </button>
+      <button class="nav-item" data-nav="menu" aria-label="Меню">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Модальное окно добавления / редактирования -->
+    <div class="modal-backdrop" id="taskModal">
+      <div class="modal-card">
+        <h3 id="modalTitle">Новая задача</h3>
+        <form id="taskForm">
+          <input type="hidden" id="editTaskId" />
+          <label class="field-label">
+            <span>Время</span>
+            <input type="text" id="taskTimeInput" placeholder="Например: 09:30 или 9:30 AM" required />
+          </label>
+          <label class="field-label">
+            <span>Задача</span>
+            <input type="text" id="taskTextInput" placeholder="Что нужно сделать?" required />
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" id="cancelModalBtn">Отмена</button>
+            <button type="submit" class="btn-save">Сохранить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
