@@ -15,7 +15,6 @@ const DEFAULT_TIMES = [
   '8:00 PM'
 ];
 
-// Стартовая дата: 8 декабря 2026 (Вс), как в макете
 let selectedDate = new Date(2026, 11, 8);
 let calendarViewDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
 let isCalendarOpen = false;
@@ -36,8 +35,11 @@ const calMonthTitle = document.getElementById('calMonthTitle');
 const calendarGrid = document.getElementById('calendarGrid');
 const prevMonthBtn = document.getElementById('prevMonthBtn');
 const nextMonthBtn = document.getElementById('nextMonthBtn');
-const openCalendarBtn = document.getElementById('openCalendarBtn');
-const navItems = document.querySelectorAll('.nav-item');
+
+const mobileHomeBtn = document.getElementById('mobileHomeBtn');
+const mobileCalendarBtn = document.getElementById('mobileCalendarBtn');
+const desktopHomeBtn = document.getElementById('desktopHomeBtn');
+const desktopCalendarBtn = document.getElementById('desktopCalendarBtn');
 
 const taskModal = document.getElementById('taskModal');
 const modalTitle = document.getElementById('modalTitle');
@@ -175,7 +177,7 @@ function renderCalendar() {
   calMonthTitle.textContent = `${MONTH_NAMES[month]} ${year}`;
 
   const firstDayOfMonth = new Date(year, month, 1);
-  const startOffset = (firstDayOfMonth.getDay() + 6) % 7; // Пн = 0
+  const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const prevMonthDays = new Date(year, month, 0).getDate();
 
@@ -221,9 +223,7 @@ function renderCalendar() {
       const [y, m, day] = btn.dataset.date.split('-').map(Number);
       selectedDate = new Date(y, m - 1, day);
       calendarViewDate = new Date(y, m - 1, 1);
-      isCalendarOpen = false;
-      calendarSheet.classList.remove('open');
-      setActiveNav('home');
+      setCalendarOpen(false);
       renderWeek();
       renderCalendar();
       renderTasks();
@@ -231,16 +231,20 @@ function renderCalendar() {
   });
 }
 
-function setActiveNav(name) {
-  navItems.forEach(item => {
-    item.classList.toggle('active', item.dataset.nav === name);
+function syncNavState() {
+  const activeMode = isCalendarOpen ? 'calendar' : 'home';
+  [mobileHomeBtn, desktopHomeBtn].forEach(btn => {
+    if (btn) btn.classList.toggle('active', activeMode === 'home');
+  });
+  [mobileCalendarBtn, desktopCalendarBtn].forEach(btn => {
+    if (btn) btn.classList.toggle('active', activeMode === 'calendar');
   });
 }
 
-function toggleCalendarSheet() {
-  isCalendarOpen = !isCalendarOpen;
+function setCalendarOpen(nextState) {
+  isCalendarOpen = nextState;
   calendarSheet.classList.toggle('open', isCalendarOpen);
-  setActiveNav(isCalendarOpen ? 'calendar' : 'home');
+  syncNavState();
   if (isCalendarOpen) renderCalendar();
 }
 
@@ -303,15 +307,12 @@ function renderTasks() {
   `).join('');
 }
 
-openCalendarBtn.addEventListener('click', toggleCalendarSheet);
+[mobileHomeBtn, desktopHomeBtn].forEach(btn => {
+  if (btn) btn.addEventListener('click', () => setCalendarOpen(false));
+});
 
-navItems.forEach(item => {
-  if (item.dataset.nav === 'calendar') return;
-  item.addEventListener('click', () => {
-    isCalendarOpen = false;
-    calendarSheet.classList.remove('open');
-    setActiveNav(item.dataset.nav);
-  });
+[mobileCalendarBtn, desktopCalendarBtn].forEach(btn => {
+  if (btn) btn.addEventListener('click', () => setCalendarOpen(!isCalendarOpen));
 });
 
 prevMonthBtn.addEventListener('click', () => {
@@ -423,4 +424,5 @@ themeToggle.addEventListener('click', () => {
 
 renderWeek();
 renderCalendar();
+syncNavState();
 fetchTasks();

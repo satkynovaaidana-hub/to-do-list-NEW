@@ -15,11 +15,33 @@
     <div class="screen-content">
       <!-- Шапка -->
       <header class="header">
-        <button class="avatar-btn" id="themeToggle" title="Сменить тему" aria-label="Сменить тему">
-          <img src="фотка.jpg" alt="Аватар со звёздочками" class="avatar" />
-        </button>
-        <div class="greeting-wrap">
-          <span class="greeting">Good evening, Ivy</span>
+        <div class="header-left">
+          <button class="avatar-btn" id="themeToggle" title="Сменить тему" aria-label="Сменить тему">
+            <img src="фотка.jpg" alt="Аватар со звёздочками" class="avatar" />
+          </button>
+          <div class="greeting-wrap">
+            <span class="greeting">Good evening, Ivy</span>
+          </div>
+        </div>
+
+        <!-- Кнопки Дом и Календарь сверху (показываются на ПК) -->
+        <div class="desktop-top-nav" aria-label="Навигация на компьютере">
+          <button type="button" class="top-nav-btn active" data-nav="home" id="desktopHomeBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3.2L3 10.5V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.5L12 3.2z"/>
+            </svg>
+            <span>Дом</span>
+          </button>
+          <button type="button" class="top-nav-btn" data-nav="calendar" id="desktopCalendarBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke-width="2"></path>
+            </svg>
+            <span>Календарь</span>
+          </button>
         </div>
       </header>
 
@@ -42,7 +64,7 @@
       </main>
     </div>
 
-    <!-- Выезжающий календарь внизу -->
+    <!-- Выезжающий календарь -->
     <div class="calendar-sheet" id="calendarSheet" aria-label="Полный календарь">
       <div class="calendar-header">
         <button type="button" class="cal-nav-btn" id="prevMonthBtn" aria-label="Предыдущий месяц">‹</button>
@@ -69,35 +91,21 @@
       </svg>
     </button>
 
-    <!-- Нижняя навигация -->
+    <!-- Нижняя навигация (только Дом и Календарь, на ПК скрывается) -->
     <nav class="bottom-nav" aria-label="Нижняя навигация">
-      <button class="nav-item active" data-nav="home" aria-label="Главная">
+      <button type="button" class="nav-item active" data-nav="home" id="mobileHomeBtn" aria-label="Главная">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 3.2L3 10.5V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.5L12 3.2z"/>
         </svg>
       </button>
-      <button class="nav-item" data-nav="calendar" id="openCalendarBtn" aria-label="Календарь">
+      <div class="nav-spacer"></div>
+      <button type="button" class="nav-item" data-nav="calendar" id="mobileCalendarBtn" aria-label="Календарь">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
           <line x1="16" y1="2" x2="16" y2="6"></line>
           <line x1="8" y1="2" x2="8" y2="6"></line>
           <line x1="3" y1="10" x2="21" y2="10"></line>
           <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke-width="2"></path>
-        </svg>
-      </button>
-      <div class="nav-spacer"></div>
-      <button class="nav-item" data-nav="notifications" aria-label="Уведомления">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-        </svg>
-      </button>
-      <button class="nav-item" data-nav="menu" aria-label="Меню">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
         </svg>
       </button>
     </nav>
@@ -110,7 +118,7 @@
           <input type="hidden" id="editTaskId" />
           <label class="field-label">
             <span>Время</span>
-            <input type="text" id="taskTimeInput" placeholder="Например: 09:30 или 9:30 AM" required />
+            <input type="text" id="taskTimeInput" placeholder="Например: 09:30 или 9:30 " required />
           </label>
           <label class="field-label">
             <span>Задача</span>
