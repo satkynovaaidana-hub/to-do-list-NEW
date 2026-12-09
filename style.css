@@ -1,49 +1,53 @@
 :root {
-  --bg-page: #D5E3F0;
-  --bg-phone: #F7FAFD;
-  --text-primary: #243B53;
-  --text-secondary: #334E68;
-  --text-time: #627D98;
-  --greeting-bg: #E6EFF8;
-  --accent: #6692B8;
-  --accent-dark: #3B5B78;
-  --day-text: #486581;
-  --card-bg: #FFFFFF;
-  --card-border: #C9DBEC;
-  --checkbox-border: #6692B8;
-  --search-bg: #FFFFFF;
-  --search-border: #BCCFE2;
-  --nav-bg: #FFFFFF;
-  --nav-icon: #627D98;
-  --nav-icon-active: #3B5B78;
-  --modal-bg: #F7FAFD;
+  --bg-page: #54C5EE;
+  --bg-phone: #F3F1EC;
+  --text-primary: #2B2B2B;
+  --text-secondary: #3A3A3A;
+  --text-time: #5E5E5E;
+  --greeting-bg: transparent;
+  --accent: #E2B93B;
+  --accent-dark: #3C3C3C;
+  --day-text: #4A4A4A;
+  --card-bg: #F7F5F1;
+  --card-border: #B9B6B0;
+  --checkbox-border: #E2B93B;
+  --search-bg: #F7F5F1;
+  --search-border: #A9A6A0;
+  --search-text: #2B2B2B;
+  --search-placeholder: #7A7A7A;
+  --nav-bg: #ECEAE5;
+  --nav-icon: #4A4F55;
+  --nav-icon-active: #B8901C;
+  --modal-bg: #F3F1EC;
 }
 
 .phone-frame.dark {
-  --bg-phone: #101C28;
+  --bg-phone: #0A1822;
   --text-primary: #FFFFFF;
-  --text-secondary: #F0F5FA;
-  --text-time: #9FB3C8;
-  --greeting-bg: #1B2E42;
-  --accent: #7AA3C7;
-  --accent-dark: #263E57;
-  --day-text: #9FB3C8;
-  --card-bg: #162636;
-  --card-border: #2C4661;
-  --checkbox-border: #7AA3C7;
-  --search-bg: #162636;
-  --search-border: #2C4661;
-  --nav-bg: #162636;
-  --nav-icon: #8DA4BC;
-  --nav-icon-active: #7AA3C7;
-  --modal-bg: #162636;
+  --text-secondary: #FFFFFF;
+  --text-time: #E3E3E3;
+  --greeting-bg: transparent;
+  --accent: #E2B93B;
+  --accent-dark: #3A3F44;
+  --day-text: #DCDCDC;
+  --card-bg: #07131C;
+  --card-border: #F2F2F2;
+  --checkbox-border: #E2B93B;
+  --search-bg: #F4F1EA;
+  --search-border: #F4F1EA;
+  --search-text: #2B2B2B;
+  --search-placeholder: #7A7A7A;
+  --nav-bg: #1C2933;
+  --nav-icon: #DADADA;
+  --nav-icon-active: #E2B93B;
+  --modal-bg: #0F1F2B;
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Rubik', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
@@ -64,10 +68,14 @@ body {
   background-color: var(--bg-phone);
   border-radius: 36px;
   overflow: hidden;
-  box-shadow: 0 24px 50px rgba(36, 59, 83, 0.14);
+  box-shadow: 0 24px 50px rgba(20, 50, 70, 0.25);
   display: flex;
   flex-direction: column;
   transition: background-color 0.25s ease, color 0.25s ease, max-width 0.25s ease, height 0.25s ease;
+}
+
+.phone-frame.dark {
+  background-image: linear-gradient(160deg, #12303F 0%, #08141D 45%, #03080D 100%);
 }
 
 .screen-content {
@@ -110,8 +118,8 @@ body {
   gap: 7px;
   height: 36px;
   padding: 0 14px;
-  border-radius: 12px;
-  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  border: 1.5px solid var(--card-border);
   background-color: var(--card-bg);
   color: var(--nav-icon);
   font-size: 13px;
@@ -123,7 +131,7 @@ body {
 .top-nav-btn.active {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: #2B2B2B;
 }
 
 .avatar-btn {
@@ -140,14 +148,13 @@ body {
   border-radius: 50%;
   object-fit: cover;
   display: block;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--card-border);
 }
 
 .greeting-wrap {
   display: inline-block;
   background-color: var(--greeting-bg);
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: 2px 0;
 }
 
 .greeting {
@@ -220,29 +227,29 @@ body {
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--accent);
+  color: var(--search-placeholder);
   pointer-events: none;
 }
 
 .search-box input {
   width: 100%;
-  height: 36px;
-  border-radius: 18px;
-  border: 1px solid var(--search-border);
+  height: 38px;
+  border-radius: 19px;
+  border: 1.5px solid var(--search-border);
   background-color: var(--search-bg);
   padding: 0 16px 0 38px;
   font-size: 12px;
-  color: var(--text-primary);
+  color: var(--search-text);
   outline: none;
 }
 
 .search-box input::placeholder {
-  color: var(--text-time);
+  color: var(--search-placeholder);
 }
 
 /* Задачи */
 .section-title {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 14px;
@@ -258,9 +265,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
-  border-radius: 16px;
-  border: 1px solid var(--card-border);
+  padding: 12px 16px;
+  border-radius: 22px;
+  border: 1.5px solid var(--card-border);
   background-color: var(--card-bg);
   min-height: 66px;
   min-width: 0;
@@ -278,7 +285,7 @@ body {
 .custom-checkbox {
   width: 18px;
   height: 18px;
-  border-radius: 4px;
+  border-radius: 3px;
   border: 1.5px solid var(--checkbox-border);
   background-color: transparent;
   display: flex;
@@ -371,7 +378,7 @@ body {
   z-index: 15;
   transform: translateY(105%);
   transition: transform 0.25s ease, background-color 0.25s ease;
-  box-shadow: 0 -10px 30px rgba(36, 59, 83, 0.12);
+  box-shadow: 0 -10px 30px rgba(20, 50, 70, 0.15);
 }
 
 .calendar-sheet.open {
@@ -395,8 +402,8 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1px solid var(--card-border);
-  background: var(--greeting-bg);
+  border: 1.5px solid var(--card-border);
+  background: var(--card-bg);
   color: var(--text-primary);
   font-size: 16px;
   cursor: pointer;
@@ -425,7 +432,7 @@ body {
 .cal-day-btn {
   position: relative;
   height: 34px;
-  border-radius: 10px;
+  border-radius: 50%;
   border: none;
   background: transparent;
   color: var(--text-primary);
@@ -444,7 +451,7 @@ body {
 
 .cal-day-btn.selected {
   background-color: var(--accent);
-  color: #FFFFFF;
+  color: #2B2B2B;
   font-weight: 600;
 }
 
@@ -459,7 +466,7 @@ body {
 }
 
 .cal-day-btn.selected.has-tasks::after {
-  background-color: #FFFFFF;
+  background-color: #2B2B2B;
 }
 
 /* Плавающая кнопка + */
@@ -478,192 +485,10 @@ body {
   justify-content: center;
   cursor: pointer;
   z-index: 20;
-  box-shadow: 0 4px 14px rgba(102, 146, 184, 0.35);
+  box-shadow: 0 4px 14px rgba(226, 185, 59, 0.4);
   transition: transform 0.15s ease;
 }
 
 .fab-add:active {
   transform: translateX(-50%) scale(0.95);
-}
-
-/* Нижняя панель (на мобильных) */
-.bottom-nav {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 68px;
-  background-color: var(--nav-bg);
-  border-top: 1px solid var(--card-border);
-  border-top-left-radius: 26px;
-  border-top-right-radius: 26px;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  padding: 0 24px;
-  z-index: 18;
-}
-
-.nav-spacer {
-  width: 44px;
-}
-
-.nav-item {
-  background: none;
-  border: none;
-  color: var(--nav-icon);
-  cursor: pointer;
-  padding: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.nav-item.active {
-  color: var(--nav-icon-active);
-}
-
-/* Модальное окно */
-.modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(16, 28, 40, 0.5);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 50;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-card {
-  width: 100%;
-  max-width: 420px;
-  background-color: var(--modal-bg);
-  color: var(--text-primary);
-  border-radius: 20px;
-  padding: 20px;
-  border: 1px solid var(--card-border);
-}
-
-.modal-card h3 {
-  font-size: 16px;
-  margin-bottom: 14px;
-}
-
-.field-label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 12px;
-  font-size: 12px;
-  color: var(--text-time);
-}
-
-.field-label input {
-  height: 38px;
-  border-radius: 10px;
-  border: 1px solid var(--card-border);
-  padding: 0 12px;
-  font-size: 13px;
-  background: #FFFFFF;
-  color: #243B53;
-  outline: none;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.btn-cancel,
-.btn-save {
-  height: 34px;
-  padding: 0 16px;
-  border-radius: 10px;
-  border: none;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.btn-cancel {
-  background: #E6EFF8;
-  color: #243B53;
-}
-
-.btn-save {
-  background: var(--accent);
-  color: #FFFFFF;
-}
-
-/* Адаптивность под компьютер (от 768px) */
-@media (min-width: 768px) {
-  body {
-    padding: 32px;
-  }
-
-  .phone-frame {
-    max-width: 780px;
-    height: auto;
-    min-height: 680px;
-    border-radius: 28px;
-  }
-
-  .screen-content {
-    padding: 32px 36px 96px;
-  }
-
-  .header {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .header-left {
-    flex-direction: row;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .desktop-top-nav {
-    display: flex;
-  }
-
-  .bottom-nav {
-    display: none;
-  }
-
-  .fab-add {
-    bottom: 24px;
-    left: auto;
-    right: 36px;
-    transform: none;
-    width: 54px;
-    height: 54px;
-  }
-
-  .fab-add:active {
-    transform: scale(0.95);
-  }
-
-  .calendar-sheet {
-    bottom: 0;
-    left: 36px;
-    right: 36px;
-    max-width: 440px;
-    margin: 0 auto;
-    border-radius: 22px 22px 0 0;
-    padding-bottom: 28px;
-  }
-
-  .task-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 14px;
-  }
 }
